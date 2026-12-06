@@ -1,0 +1,11 @@
+{
+	"node": "n8n-nodes-aicredits.aiCredits",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["AI"],
+	"subcategories": { "AI": ["Root Nodes"] },
+	"resources": {
+		"primaryDocumentation": [{ "url": "https://aicredits.in/docs" }],
+		"credentialDocumentation": [{ "url": "https://aicredits.in/docs" }]
+	}
+}
