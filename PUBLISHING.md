@@ -1,6 +1,6 @@
 # Publish AICredits for n8n
 
-1. Replace the placeholder monograms in `nodes/AiCredits/aicredits.svg` and `nodes/AiCredits/aicredits.dark.svg` with the approved brand icon. Confirm the npm author and maintainers.
+1. The node icons (`nodes/AiCredits/aicredits.svg` navy, `nodes/AiCredits/aicredits.dark.svg` white) are the AiCredits mark from `frontend/public/logos/AiCredits_mark*.svg` on the main repo's `main`, on a square viewBox. Re-copy them if the brand mark changes. Confirm the npm author and maintainers.
 2. Create an empty **public** GitHub repository at [AiCredits-in/n8n-nodes-aicredits](https://github.com/AiCredits-in/n8n-nodes-aicredits). From the reviewed local branch, run:
 
    ```sh
