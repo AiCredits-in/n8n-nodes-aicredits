@@ -23,7 +23,7 @@
    npm stage publish --access public
    ```
 
-   npm creates a `0.0.0-stage` registry placeholder so you can configure Trusted Publishing. Leave the bootstrap submission unapproved. The version you submit to n8n will come from GitHub Actions.
+   npm creates a `0.0.0-stage` registry placeholder so you can configure Trusted Publishing. Leave the bootstrap submission unapproved. The version you submit to n8n will come from GitHub Actions, triggered by publishing a release. The **CI** workflow runs lint, tests and `npm pack --dry-run` on every push to `main` and every pull request.
 
 4. In npm, open **Packages → n8n-nodes-aicredits → Settings → Trusted publishing**, add **GitHub Actions**, and enter the following values. Save and run the first release within two days.
 
@@ -37,13 +37,12 @@
 
    The [Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) workflow authenticates with OIDC and requires no npm token in GitHub.
 
-5. Tag the reviewed commit pushed to GitHub. Use the version in `package.json`, including the `v` prefix on the tag.
+5. Publish a GitHub release for the reviewed commit, the same way as the `aicredits` CLI. The tag is the version in `package.json` with a `v` prefix, and the **Publish to npm** workflow refuses to run if they differ.
 
    ```sh
-   git tag v0.1.0
-   git push origin v0.1.0
+   gh release create v0.1.0 --title "v0.1.0" --notes "First release of the AICredits community node for n8n."
    ```
 
-   Confirm the **Publish** workflow succeeded and npm shows provenance for the release. Reject the temporary bootstrap submission from npm's **Staged Packages** tab if you created one.
+   Confirm the **Publish to npm** workflow succeeded and npm shows provenance for the release. Reject the temporary bootstrap submission from npm's **Staged Packages** tab if you created one.
 
 6. Scan the published release with `npx @n8n/scan-community-package n8n-nodes-aicredits@0.1.0`. Then sign in to the [n8n Creator Portal](https://creators.n8n.io/nodes), choose **Submit node**, and enter `n8n-nodes-aicredits` and the public repository URL. Review the details and submit the release for [n8n verification](https://docs.n8n.io/connect/create-nodes/deploy-your-node/submit-community-nodes/).
